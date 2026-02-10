@@ -1,0 +1,29 @@
+<div class="spoiler-container">
+  @if (hasSpoilers()) {
+    <div class="spoiler-controls">
+      <button mat-button (click)="revealAll()" [disabled]="allRevealed">
+        <mat-icon>visibility</mat-icon>
+        Reveal All
+      </button>
+      <button mat-button (click)="collapseAll()" [disabled]="!allRevealed">
+        <mat-icon>visibility_off</mat-icon>
+        Collapse All
+      </button>
+    </div>
+  }
+
+  <div class="spoiler-text">
+    @for (segment of segments; track $index) {
+      @if (segment.isSpoiler) {
+        <span 
+          class="spoiler" 
+          [class.revealed]="segment.revealed"
+          (click)="toggleSpoiler($index)">
+          {{ segment.text }}
+        </span>
+      } @else {
+        <span>{{ segment.text }}</span>
+      }
+    }
+  </div>
+</div>

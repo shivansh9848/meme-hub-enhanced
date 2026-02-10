@@ -1,0 +1,66 @@
+<app-ui-card title="Filters" class="filters-card">
+  <form [formGroup]="filterForm">
+    <!-- Search -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Search</mat-label>
+      <input matInput formControlName="search" placeholder="Search posts...">
+      <mat-icon matPrefix>search</mat-icon>
+    </mat-form-field>
+
+    <!-- Team Filter -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Team</mat-label>
+      <mat-select formControlName="team">
+        <mat-option value="">All Teams</mat-option>
+        @for (team of teams; track team) {
+          <mat-option [value]="team">{{ team }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Mood Filter -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Mood</mat-label>
+      <mat-select formControlName="mood">
+        <mat-option value="">All Moods</mat-option>
+        @for (mood of moods; track mood.value) {
+          <mat-option [value]="mood.value">{{ mood.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Tags Filter -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Tags</mat-label>
+      <mat-select formControlName="tags" multiple>
+        @for (tag of allTags; track tag) {
+          <mat-option [value]="tag">{{ tag }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Sort -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Sort By</mat-label>
+      <mat-select formControlName="sort">
+        @for (option of sortOptions; track option.value) {
+          <mat-option [value]="option.value">{{ option.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Quick Filters -->
+    <div class="quick-filters">
+      <mat-checkbox formControlName="saved">Saved Only</mat-checkbox>
+      <mat-checkbox formControlName="liked">Liked Only</mat-checkbox>
+    </div>
+
+    <!-- Clear Filters -->
+    <app-ui-button 
+      (onClick)="clearFilters()" 
+      color="accent"
+      buttonClass="full-width">
+      Clear Filters
+    </app-ui-button>
+  </form>
+</app-ui-card>

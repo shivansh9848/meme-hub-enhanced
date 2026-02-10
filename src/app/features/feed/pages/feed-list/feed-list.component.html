@@ -1,0 +1,36 @@
+<div class="feed-container">
+    <div class="feed-sidebar">
+        <app-post-filters (filtersChange)="onFiltersChange($event)"></app-post-filters>
+    </div>
+
+    <div class="feed-main">
+        <div class="feed-header">
+            <h1>Meme Feed</h1>
+            <app-ui-button routerLink="/compose" icon="add" color="primary">
+                Create Post
+            </app-ui-button>
+        </div>
+
+        @if (loading) {
+        <app-ui-loading message="Loading posts..."></app-ui-loading>
+        } @else if (posts.length === 0) {
+        <app-ui-card>
+            <div class="empty-state">
+                <mat-icon>sentiment_dissatisfied</mat-icon>
+                <h2>No posts found</h2>
+                <p>Try adjusting your filters or be the first to create a post!</p>
+                <app-ui-button routerLink="/compose" color="primary">
+                    Create First Post
+                </app-ui-button>
+            </div>
+        </app-ui-card>
+        } @else {
+        <div class="posts-grid">
+            @for (post of posts; track post.id) {
+            <app-post-card [post]="post" (like)="onLike($event)" (bookmark)="onBookmark($event)">
+            </app-post-card>
+            }
+        </div>
+        }
+    </div>
+</div>

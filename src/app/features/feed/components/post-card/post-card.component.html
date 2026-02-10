@@ -1,0 +1,53 @@
+<mat-card class="post-card">
+    <mat-card-content>
+        <div class="post-header">
+            <div class="author-info">
+                <div class="avatar">{{ post.author?.avatar || 'U' }}</div>
+                <div class="meta">
+                    <h3>{{ post.author?.name || 'Unknown User' }}</h3>
+                    <p class="team-badge">{{ post.team }} • {{ post.createdAt | relativeTime }}</p>
+                </div>
+            </div>
+            <span class="mood-badge">{{ getMoodEmoji(post.mood) }}</span>
+        </div>
+
+        @if (post.title) {
+        <h2 class="post-title">{{ post.title }}</h2>
+        }
+
+        <div class="post-body">
+            <p>{{ getBodyPreview() }}</p>
+        </div>
+
+        @if (post.tags && post.tags.length > 0) {
+        <div class="tags-container">
+            @for (tag of post.tags; track tag) {
+            <app-ui-tag [label]="tag"></app-ui-tag>
+            }
+        </div>
+        }
+
+        @if (post.deleted) {
+        <div class="deleted-badge">
+            <mat-icon>delete</mat-icon>
+            Post Deleted
+        </div>
+        }
+    </mat-card-content>
+
+    @if (showActions) {
+    <mat-card-actions class="post-actions">
+        <button mat-button (click)="onLike($event)">
+            <mat-icon [color]="post.isLiked ? 'warn' : ''">
+                {{ post.isLiked ? 'favorite' : 'favorite_border' }}
+            </mat-icon>
+            {{ post.likeCount || 0 }}
+        </button>
+        <button mat-button (click)="onBookmark($event)">
+            <mat-icon [color]="post.isBookmarked ? 'primary' : ''">
+                {{ post.isBookmarked ? 'bookmark' : 'bookmark_border' }}
+            </mat-icon>
+        </button>
+    </mat-card-actions>
+    }
+</mat-card>

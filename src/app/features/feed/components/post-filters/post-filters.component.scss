@@ -1,0 +1,16 @@
+.filters-card {
+  position: sticky;
+  top: 80px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.quick-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}

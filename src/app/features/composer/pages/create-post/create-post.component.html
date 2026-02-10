@@ -1,0 +1,114 @@
+<div class="composer-container">
+  <div class="composer-header">
+    <h1>Create New Post</h1>
+    <app-ui-button 
+      routerLink="/feed" 
+      icon="close">
+      Cancel
+    </app-ui-button>
+  </div>
+
+  <app-ui-card class="composer-card">
+    <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+      <!-- Title -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Title (Optional)</mat-label>
+        <input 
+          matInput 
+          formControlName="title"
+          placeholder="Give your meme a catchy title...">
+        <mat-icon matPrefix>title</mat-icon>
+      </mat-form-field>
+
+      <!-- Body -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Content *</mat-label>
+        <textarea 
+          matInput 
+          formControlName="body"
+          rows="10"
+          placeholder="Write your meme here... Use ||spoiler|| for spoiler text">
+        </textarea>
+        <mat-hint>Use ||text|| to mark spoilers</mat-hint>
+        <mat-error>{{ getErrorMessage('body') }}</mat-error>
+      </mat-form-field>
+
+      <!-- Team -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Team *</mat-label>
+        <mat-select formControlName="team">
+          <mat-option value="Engineering">Engineering</mat-option>
+          <mat-option value="Product">Product</mat-option>
+          <mat-option value="Design">Design</mat-option>
+          <mat-option value="Marketing">Marketing</mat-option>
+          <mat-option value="Sales">Sales</mat-option>
+          <mat-option value="HR">HR</mat-option>
+        </mat-select>
+        <mat-icon matPrefix>groups</mat-icon>
+        <mat-error>{{ getErrorMessage('team') }}</mat-error>
+      </mat-form-field>
+
+      <!-- Mood -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Mood *</mat-label>
+        <mat-select formControlName="mood">
+          @for (mood of moods; track mood.value) {
+            <mat-option [value]="mood.value">{{ mood.label }}</mat-option>
+          }
+        </mat-select>
+        <mat-icon matPrefix>mood</mat-icon>
+        <mat-error>{{ getErrorMessage('mood') }}</mat-error>
+      </mat-form-field>
+
+      <!-- Tags -->
+      <div class="tags-section">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Add Tags</mat-label>
+          <input 
+            matInput
+            [(ngModel)]="tagInput"
+            [ngModelOptions]="{standalone: true}"
+            (keydown.enter)="addTag(tagInput); $event.preventDefault()"
+            [matAutocomplete]="auto"
+            placeholder="Type and press Enter">
+          <mat-icon matPrefix>label</mat-icon>
+          <mat-autocomplete #auto="matAutocomplete" (optionSelected)="addTag($event.option.value); tagInput = ''">
+            @for (tag of allTags; track tag) {
+              <mat-option [value]="tag">{{ tag }}</mat-option>
+            }
+          </mat-autocomplete>
+        </mat-form-field>
+
+        @if (selectedTags.length > 0) {
+          <mat-chip-set>
+            @for (tag of selectedTags; track tag) {
+              <mat-chip (removed)="removeTag(tag)">
+                {{ tag }}
+                <button matChipRemove>
+                  <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip>
+            }
+          </mat-chip-set>
+        }
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <app-ui-button 
+          type="button"
+          (onClick)="saveDraft()"
+          color="accent">
+          Save Draft
+        </app-ui-button>
+        <app-ui-button 
+          type="submit"
+          [loading]="loading"
+          [disabled]="postForm.invalid"
+          color="primary">
+          Publish Post
+        </app-ui-button>
+      </div>
+    </form>
+  </app-ui-card>
+</div>

@@ -1,0 +1,47 @@
+<div class="liked-posts-container">
+  <div class="page-header">
+    <h1>
+      <mat-icon>favorite</mat-icon>
+      Liked Posts
+    </h1>
+  </div>
+
+  @if (loading) {
+    <app-ui-loading message="Loading liked posts..."></app-ui-loading>
+  } @else if (posts.length === 0) {
+    <app-ui-card>
+      <div class="empty-state">
+        <mat-icon>favorite_border</mat-icon>
+        <h2>No liked posts yet</h2>
+        <p>Start liking posts to see them here!</p>
+        <button mat-raised-button color="primary" routerLink="/feed">
+          Explore Feed
+        </button>
+      </div>
+    </app-ui-card>
+  } @else {
+    <div class="posts-list">
+      @for (post of posts; track post.id) {
+        <app-ui-card class="post-card">
+          <div class="post-content" (click)="viewPost(post.id)">
+            <h3>{{ post.title || 'Untitled' }}</h3>
+            <p class="post-body">{{ post.body.substring(0, 150) }}...</p>
+            <p class="post-meta">
+              {{ post.author?.name }} • {{ post.team }} • {{ post.mood }}
+            </p>
+          </div>
+          <div class="post-actions">
+            <button mat-button (click)="viewPost(post.id)">
+              <mat-icon>visibility</mat-icon>
+              View
+            </button>
+            <button mat-button color="warn" (click)="unlikePost(post.id)">
+              <mat-icon>favorite</mat-icon>
+              Unlike
+            </button>
+          </div>
+        </app-ui-card>
+      }
+    </div>
+  }
+</div>

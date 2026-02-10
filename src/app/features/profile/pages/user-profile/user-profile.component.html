@@ -1,0 +1,90 @@
+<div class="profile-container">
+  @if (loading) {
+    <app-ui-loading message="Loading profile..."></app-ui-loading>
+  } @else if (user) {
+    <!-- Profile Header -->
+    <app-ui-card class="profile-header">
+      <div class="profile-info">
+        <div class="avatar-large">{{ user.avatar || 'U' }}</div>
+        <div class="user-details">
+          <h1>{{ user.name }}</h1>
+          <p class="email">{{ user.email }}</p>
+          <p class="team-badge">{{ user.team }}</p>
+          <span class="role-badge" [class.admin]="user.role === 'admin'">
+            {{ user.role }}
+          </span>
+        </div>
+      </div>
+    </app-ui-card>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <app-ui-card class="stat-card">
+        <div class="stat-content">
+          <mat-icon>article</mat-icon>
+          <div>
+            <h3>{{ stats.totalPosts }}</h3>
+            <p>Posts Created</p>
+          </div>
+        </div>
+      </app-ui-card>
+
+      <app-ui-card class="stat-card">
+        <div class="stat-content">
+          <mat-icon>favorite</mat-icon>
+          <div>
+            <h3>{{ stats.totalLikes }}</h3>
+            <p>Posts Liked</p>
+          </div>
+        </div>
+      </app-ui-card>
+
+      <app-ui-card class="stat-card">
+        <div class="stat-content">
+          <mat-icon>bookmark</mat-icon>
+          <div>
+            <h3>{{ stats.totalBookmarks }}</h3>
+            <p>Posts Saved</p>
+          </div>
+        </div>
+      </app-ui-card>
+    </div>
+
+    <!-- User's Posts -->
+    <app-ui-card title="My Posts" class="posts-section">
+      @if (posts.length === 0) {
+        <div class="empty-state">
+          <mat-icon>article</mat-icon>
+          <p>You haven't created any posts yet</p>
+          <button mat-raised-button color="primary" routerLink="/compose">
+            Create Your First Post
+          </button>
+        </div>
+      } @else {
+        <div class="posts-list">
+          @for (post of posts; track post.id) {
+            <div class="post-item">
+              <div class="post-info">
+                <h3 (click)="viewPost(post.id)">{{ post.title || 'Untitled' }}</h3>
+                <p class="post-preview">{{ post.body.substring(0, 100) }}...</p>
+                <p class="post-meta">{{ post.team }} • {{ post.mood }}</p>
+              </div>
+              <div class="post-actions">
+                <button mat-icon-button (click)="viewPost(post.id)" matTooltip="View">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+                <button mat-icon-button (click)="editPost(post.id)" matTooltip="Edit">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button (click)="deletePost(post.id)" matTooltip="Delete">
+                  <mat-icon color="warn">delete</mat-icon>
+                </button>
+              </div>
+            </div>
+            <mat-divider></mat-divider>
+          }
+        </div>
+      }
+    </app-ui-card>
+  }
+</div>

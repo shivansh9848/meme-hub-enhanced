@@ -1,0 +1,80 @@
+<div class="moderation-container">
+  <div class="page-header">
+    <h1>
+      <mat-icon>admin_panel_settings</mat-icon>
+      Moderation Dashboard
+    </h1>
+  </div>
+
+  @if (loading) {
+    <app-ui-loading message="Loading flagged posts..."></app-ui-loading>
+  } @else if (flags.length === 0) {
+    <app-ui-card>
+      <div class="empty-state">
+        <mat-icon>check_circle</mat-icon>
+        <h2>All Clear!</h2>
+        <p>No pending flags to review</p>
+      </div>
+    </app-ui-card>
+  } @else {
+    <app-ui-card class="flags-summary">
+      <h2>Pending Flags</h2>
+      <p class="flag-count">
+        <mat-icon [matBadge]="flags.length" matBadgeColor="warn">flag</mat-icon>
+        {{ flags.length }} {{ flags.length === 1 ? 'post' : 'posts' }} flagged for review
+      </p>
+    </app-ui-card>
+
+    <div class="flags-list">
+      @for (flag of flags; track flag.id) {
+        <app-ui-card class="flag-card">
+          <div class="flag-header">
+            <div class="flag-info">
+              <span class="flag-badge">FLAGGED</span>
+              <p class="flag-meta">
+                Reported by {{ flag.user?.name }} • {{ flag.createdAt | relativeTime }}
+              </p>
+            </div>
+          </div>
+
+          <div class="flag-reason">
+            <strong>Reason:</strong>
+            <p>{{ flag.reason }}</p>
+          </div>
+
+          @if (getPost(flag.postId); as post) {
+            <mat-divider></mat-divider>
+            <div class="post-preview">
+              <h3>{{ post.title || 'Untitled Post' }}</h3>
+              <p class="post-body">{{ post.body.substring(0, 200) }}...</p>
+              <p class="post-author">
+                By {{ post.author?.name }} ({{ post.team }})
+              </p>
+            </div>
+          }
+
+          <div class="flag-actions">
+            <app-ui-button 
+              (onClick)="viewPost(flag.postId)"
+              icon="visibility"
+              color="primary">
+              View Full Post
+            </app-ui-button>
+            <app-ui-button 
+              (onClick)="resolveFlag(flag.id, 'approve')"
+              icon="check"
+              color="accent">
+              Dismiss Flag
+            </app-ui-button>
+            <app-ui-button 
+              (onClick)="resolveFlag(flag.id, 'delete')"
+              icon="delete"
+              color="warn">
+              Delete Post
+            </app-ui-button>
+          </div>
+        </app-ui-card>
+      }
+    </div>
+  }
+</div>
